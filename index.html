@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070a0f">
+  <title>Wealth Trader Journal</title>
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://docs.google.com">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try { var t = localStorage.getItem('wt.theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Sign in -->
+  <section id="login" class="login" hidden>
+    <div class="login-shell">
+      <div class="login-brand">
+        <img class="login-logo" src="assets/logo.jpg" alt="Wealth Trader logo" width="148" height="148">
+        <h1>Wealth Trader</h1>
+        <p class="login-tag">Good investment leads to bright future</p>
+        <ul class="login-points">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg>Every trade from your Google Sheet, kept up to date</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>A calendar of every trading day, one click to the details</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>Win rate, drawdown and your real edge at a glance</li>
+        </ul>
+        <svg class="login-art" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,104 L40,96 L70,100 L110,78 L150,84 L190,58 L230,66 L270,40 L310,46 L350,22 L400,10 L400,120 L0,120Z"/><path class="login-art-line" d="M0,104 L40,96 L70,100 L110,78 L150,84 L190,58 L230,66 L270,40 L310,46 L350,22 L400,10"/></svg>
+      </div>
+
+      <form id="loginForm" class="login-card" autocomplete="on" novalidate>
+        <div class="login-head">
+          <h2>Sign in</h2>
+          <p>Enter your details to open your journal.</p>
+        </div>
+
+        <label class="field">
+          <span>Username</span>
+          <span class="field-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            <input id="loginUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your username" required>
+          </span>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <span class="field-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" id="togglePass" class="ghost-btn" aria-label="Show password">Show</button>
+          </span>
+        </label>
+        <p id="capsHint" class="login-hint" hidden>Caps Lock is on</p>
+        <label class="check"><input id="loginRemember" type="checkbox"> <span>Keep me signed in on this device</span></label>
+
+        <p id="loginError" class="login-error" role="alert" hidden></p>
+        <button id="loginBtn" class="btn primary block" type="submit">Sign in</button>
+        <p class="login-foot">Private journal · read-only view of your Google Sheet</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <aside class="side">
+      <div class="brand">
+        <img src="assets/logo.jpg" alt="" width="44" height="44">
+        <div>
+          <strong>Wealth Trader</strong>
+          <span>Trading journal</span>
+        </div>
+      </div>
+      <nav id="nav" class="nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <div id="sync" class="sync" aria-live="polite"></div>
+        <a id="sheetLink" class="side-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg><span>Open Google Sheet</span></a>
+        <button class="side-link" data-action="theme" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.9 19.1l1.400-1.400M17.700 6.300l1.400-1.400"/></svg><span>Switch theme</span></button>
+        <button class="side-link" data-action="logout" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg><span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div class="top-title">
+          <h1 id="pageTitle"></h1>
+          <p id="pageSub"></p>
+          <p id="syncMini" class="sync sync-mini"></p>
+        </div>
+        <div class="top-tools">
+          <div id="filters" class="filters"></div>
+          <button class="btn icon" data-action="refresh" type="button" title="Refresh from Google Sheet" aria-label="Refresh from Google Sheet">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="notice"></div>
+      <div id="tabs" class="tabs" role="tablist"></div>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <!-- Day details -->
+  <div id="scrim" class="scrim" hidden data-action="close-drawer"></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></aside>
+
+  <div id="tip" class="tip" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
